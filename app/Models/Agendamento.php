@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Agendamento extends Model
+{
+    use HasFactory;
+
+    protected $table = 'agendamentos';
+
+    protected $primaryKey = 'id_agendamento';
+
+    protected $fillable = [
+        'id_usuario',
+        'id_servico',
+        'data_agendada',
+        'observacoes',
+        'status',
+    ];
+
+    public function usuario()
+    {
+        return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
+    }
+
+    /*
+    public function prestador()
+    {
+        return $this->servico->prestador();
+    }
+    */
+        
+    public function servico()
+    {
+        return $this->belongsTo(Servico::class, 'id_servico', 'id_servico');
+    }
+}
